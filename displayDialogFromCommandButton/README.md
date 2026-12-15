@@ -1,7 +1,7 @@
 # Display dialog from a command button
 
-This sample adds one **Test displayDialog** ribbon button when composing a
-message in Outlook. It uses the
+This sample adds a **Test displayDialog** button to every general-purpose Outlook
+item command surface listed below. It uses the
 [Office dialog API](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/dialog-api-in-office-add-ins)
 to show a test message and an **OK** button.
 
@@ -9,27 +9,62 @@ to show a test message and an **OK** button.
 
 - [Manifest](../manifests/displayDialogFromCommandButton.xml).
 - An Outlook test mailbox with custom add-in installation enabled.
-- An Outlook client supporting Mailbox 1.4 and ribbon commands.
+- An Outlook client supporting Mailbox 1.4 and ribbon commands. Mobile message
+  read support uses the nested VersionOverrides 1.1 definition and Mailbox 1.5.
 - `ReadItem` permission, used to display item error notifications.
-- The sample pages and [shared icons](../sharedassets) deployed to an HTTPS host.
+- The sample pages and its own [icons](./assets) deployed to an HTTPS host.
   The command and dialog pages must have the same origin.
 
 This is a static sample with no build step or Node.js dependency. For cloning,
 deployment, custom hosting, and sideloading instructions, see the
 [repository README](../README.md). If hosting elsewhere, update the manifest's
-page and shared-asset URLs before installing it.
+page and icon URLs before installing it.
+
+## Command availability
+
+| Context | Manifest command surface |
+| --- | --- |
+| Reading a message | `MessageReadCommandSurface` |
+| Composing, replying to, or forwarding a message | `MessageComposeCommandSurface` |
+| Creating or editing a meeting as organizer | `AppointmentOrganizerCommandSurface` |
+| Viewing a meeting as attendee | `AppointmentAttendeeCommandSurface` |
+| Reading a message in Outlook on Android or iOS | `MobileMessageReadCommandSurface` |
+
+The four desktop/web surfaces appear in both manifest override versions so that
+Mailbox 1.4 clients retain support. Each surface invokes the same command.
+Desktop/web commands use the **Dialog sample** ribbon group or Apps menu;
+mobile message-read commands appear in the message's add-in actions.
+
+There is no general-purpose Outlook `PrimaryCommandSurface` or `ContextMenu`;
+those extension points in the
+[command documentation](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/create-addin-commands)
+apply to other Office applications. The sample does not add a separate classic
+Outlook navigation module or repurpose specialized spam-reporting, mobile
+online-meeting, or mobile appointment-logging surfaces. Event and contextual
+activation points are not ribbon buttons. It does not declare a command for
+screens without an active item, mobile message compose, or general mobile
+calendar views.
 
 ## Test steps
 
 1. Deploy the files and sideload the manifest using the repository instructions.
-2. Create a new message in Outlook.
-3. Select **Test displayDialog** in the **Dialog sample** ribbon group or Apps
-   menu. Allow the dialog if prompted.
+2. Open an existing message in Outlook.
+3. Select **Test displayDialog** from the appropriate command location above.
+   Allow the dialog if prompted.
 4. Verify the dialog displays: **This is a test message from the Office dialog
    API.**
 5. Select **OK**. Verify the dialog closes.
 6. Run the command again, then use the dialog's window close button. Verify it
    closes and the command can be run again.
+7. Repeat for a new message, a reply/forward, a meeting you organize, and a
+   meeting where you are an attendee.
+8. In Outlook on Android or iOS, open a message and repeat using its add-in
+   actions. Verify **OK** and the client's dialog dismissal control complete
+   the command.
+
+After deploying this update, reinstall the updated manifest to register the new
+surfaces and icon URLs. Test on each target client; declaring a surface does not
+override client, account, or administrator restrictions.
 
 Errors opening or running the dialog are logged in the command runtime and shown
 as an Outlook item notification. If a browser blocks the dialog, run the command
@@ -47,3 +82,6 @@ again and allow it when prompted.
 The command runtime receives the message, closes the dialog, and calls
 `event.completed()`. Closing the dialog through its window close button also
 completes the command.
+
+The purple dialog-window icon belongs to this add-in. Its PNGs include the
+desktop sizes and mobile sizes at 1x, 2x, and 3x scale, all under [assets](./assets).

@@ -12,7 +12,7 @@ Outlook on Windows, not a production message-validation solution.
 - A client and account supporting Smart Alerts and Mailbox 1.12. Use new Outlook
   on Windows to investigate the reply/send failure scenario.
 - `ReadWriteMailbox` permission as declared in the manifest.
-- The sample files and [shared icons](../sharedassets) deployed over HTTPS.
+- The sample files and its own [icons](./assets) deployed over HTTPS.
 - Network access to the external banner image URL in
   [launchevent.js](./launchevent.js).
 
@@ -58,3 +58,7 @@ a choice to send anyway when a check fails.
 The **Open task pane** ribbon command opens
 [taskpane.html](./taskpane.html), which currently contains placeholder
 informational text. It is not required to trigger the send handler.
+
+This add-in's original icons are stored in [assets](./assets), not in the
+repository's shared assets folder. Reinstall the updated manifest after
+deployment to pick up the relocated icon URLs.

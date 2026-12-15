@@ -3,6 +3,9 @@ Outlook Add-in Samples (hosted in Azure)
 
 Shared assets belong in [sharedassets](./sharedassets). Each add-in should
 reference only its own files or shared assets, never another add-in's folder.
+Add-in identity icons are not shared: create distinct icons for each add-in in
+its own `assets` folder. Reserve shared images for standard functions, such as
+an Open File action.
 
 Each add-in has its own README containing its purpose, manifest, prerequisites,
 and test steps:
@@ -64,10 +67,12 @@ myNewAddin/
   commands.js         Command handlers
   dialog.html        Dialog content, if needed
   dialog.js          Dialog behavior, if needed
+  assets/
+    icon-*.png       Unique icons for this add-in
 manifests/
   myNewAddin.xml      Outlook add-in manifest
 sharedassets/
-  icon-*.png         Icons reused by samples
+                      Reusable standard-function images, if needed
 ```
 
 - Adapt the copied pages and scripts to the new scenario. See the source
@@ -75,6 +80,8 @@ sharedassets/
 - Store sample-specific assets inside the new sample's folder. Put reusable
   assets in [sharedassets](./sharedassets), and update every affected reference
   when moving an existing asset.
+- Replace copied identity icons with new icons specific to the new add-in.
+  Keep the icon sizes required by its desktop and mobile command surfaces.
 
 ### 4. Configure the manifest
 
@@ -85,8 +92,9 @@ Edit the new XML file under [manifests](./manifests):
 2. Set `DisplayName`, `Description`, provider/support details, ribbon labels, and
    tooltips. Start a new sample at version `1.0.0.0`.
 3. Replace the copied sample's URL paths with `/myNewAddin/`, including
-   `SourceLocation` and command/runtime URL resources. Keep shared icon URLs
-   under `/sharedassets/`.
+   `SourceLocation`, command/runtime URL resources, and add-in icon URLs. Point
+   identity icons to `/myNewAddin/assets/`. Only genuinely shared
+   standard-function images belong under `/sharedassets/`.
 4. Configure the intended command surfaces, such as
    `MessageComposeCommandSurface` or `MessageReadCommandSurface`. Remove copied
    actions and resources that the new scenario does not use.
@@ -165,7 +173,7 @@ to your chosen secret name. Do not keep a second generated deployment workflow
 that publishes the same site. Update manifest origins to your Azure hostname.
 
 In GitHub's **Actions** tab, wait for **Azure Static Web Apps CI/CD** to succeed.
-Open the deployed command page, dialog/task pane pages, shared icon URLs, and
+Open the deployed command page, dialog/task pane pages, add-in icon URLs, and
 manifest URL in a browser to confirm that they are reachable over HTTPS without
 404 errors or authentication redirects. Office APIs require Outlook, so browser
 access alone does not verify add-in behavior.

@@ -5,13 +5,13 @@
 					 xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
 					 xsi:type="MailApp">
 	<Id>6d4631a7-5206-4c2a-bfe3-26f93394d752</Id>
-	<Version>1.0.0.0</Version>
+	<Version>1.0.1.0</Version>
 	<ProviderName>MWC Developer</ProviderName>
 	<DefaultLocale>en-US</DefaultLocale>
 	<DisplayName DefaultValue="onMessageSend Sample" />
 	<Description DefaultValue="A minimal Smart Alerts sample for the OnMessageSend event." />
-	<IconUrl DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/sharedassets/icon-64.png" />
-	<HighResolutionIconUrl DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/sharedassets/icon-128.png" />
+	<IconUrl DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/assets/icon-64.png" />
+	<HighResolutionIconUrl DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/assets/icon-128.png" />
 	<SupportUrl DefaultValue="https://github.com/MWC-Developer/Outlook-Add-in-Samples" />
 	<AppDomains>
 		<AppDomain>https://blue-coast-024cce810.7.azurestaticapps.net</AppDomain>
@@ -98,9 +98,9 @@
 			</Hosts>
 			<Resources>
 				<bt:Images>
-					<bt:Image id="Icon.16x16" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/sharedassets/icon-16.png" />
-					<bt:Image id="Icon.32x32" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/sharedassets/icon-32.png" />
-					<bt:Image id="Icon.80x80" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/sharedassets/icon-80.png" />
+					<bt:Image id="Icon.16x16" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/assets/icon-16.png" />
+					<bt:Image id="Icon.32x32" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/assets/icon-32.png" />
+					<bt:Image id="Icon.80x80" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/assets/icon-80.png" />
 				</bt:Images>
 				<bt:Urls>
 					<bt:Url id="Commands.Url" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/onMessageSend/commands.html" />
