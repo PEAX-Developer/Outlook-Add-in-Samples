@@ -1,6 +1,9 @@
 # Outlook-Add-in-Samples
 Outlook Add-in Samples (hosted in Azure)
 
+Shared assets belong in [sharedassets](./sharedassets). Each add-in should
+reference only its own files or shared assets, never another add-in's folder.
+
 ## Display dialog from a command button
 
 The [displayDialogFromCommandButton](./displayDialogFromCommandButton) sample adds
@@ -20,5 +23,5 @@ an Outlook notification.
 
 This is a static sample with no build step or Node.js dependency. The command and
 dialog pages must be hosted on the same HTTPS origin. If hosting elsewhere,
-update the URLs in the manifest, including the reused icons from
-[onMessageSend/assets](./onMessageSend/assets).
+update the URLs in the manifest, including the icons from
+[sharedassets](./sharedassets).
