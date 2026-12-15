@@ -4,7 +4,7 @@
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
            xsi:type="MailApp">
   <Id>9e437e87-e22f-4e8d-a3ba-44e1faec2b52</Id>
-  <Version>1.0.1.0</Version>
+  <Version>1.0.2.0</Version>
   <ProviderName>MWC Developer</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Display Dialog Sample" />
@@ -164,7 +164,7 @@
     <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
                       xsi:type="VersionOverridesV1_1">
       <Requirements>
-        <bt:Sets DefaultMinVersion="1.5">
+        <bt:Sets DefaultMinVersion="1.13">
           <bt:Set Name="Mailbox" />
         </bt:Sets>
       </Requirements>
@@ -209,8 +209,9 @@
                       <bt:Image size="32" resid="Icon.32x32" />
                       <bt:Image size="80" resid="Icon.80x80" />
                     </Icon>
-                    <Action xsi:type="ExecuteFunction">
-                      <FunctionName>testDisplayDialog</FunctionName>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Taskpane.Url" />
+                      <SupportsNoItemContext>true</SupportsNoItemContext>
                     </Action>
                   </Control>
                 </Group>
@@ -303,6 +304,7 @@
         </bt:Images>
         <bt:Urls>
           <bt:Url id="Commands.Url" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/displayDialogFromCommandButton/commands.html" />
+          <bt:Url id="Taskpane.Url" DefaultValue="https://blue-coast-024cce810.7.azurestaticapps.net/displayDialogFromCommandButton/taskpane.html" />
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="Group.Label" DefaultValue="Dialog sample" />

@@ -1,20 +1,48 @@
 Office.onReady(() => {
-  Office.actions.associate("testDisplayDialog", testDisplayDialog);
+  const openButton = document.getElementById("openDialogButton");
+  if (openButton) {
+    openButton.addEventListener("click", () => testDisplayDialog());
+    testDisplayDialog();
+  } else {
+    Office.actions.associate("testDisplayDialog", testDisplayDialog);
+  }
 });
 
 function testDisplayDialog(event) {
   let completed = false;
+  const openButton = document.getElementById("openDialogButton");
+  const status = document.getElementById("dialogStatus");
+
+  if (openButton) {
+    openButton.disabled = true;
+    status.textContent = "";
+  }
 
   function complete() {
     if (!completed) {
       completed = true;
-      event.completed();
+      if (openButton) {
+        openButton.disabled = false;
+      }
+      if (event) {
+        event.completed();
+      }
     }
   }
 
   function reportError(message) {
     console.error(message);
-    Office.context.mailbox.item.notificationMessages.replaceAsync(
+    if (status) {
+      status.textContent = message;
+    }
+
+    const item = Office.context.mailbox.item;
+    if (!item) {
+      complete();
+      return;
+    }
+
+    item.notificationMessages.replaceAsync(
       "displayDialogError",
       {
         type: Office.MailboxEnums.ItemNotificationMessageType.ErrorMessage,
