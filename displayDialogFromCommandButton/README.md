@@ -9,9 +9,8 @@ to show a test message and an **OK** button.
 
 - [Manifest](../manifests/displayDialogFromCommandButton.xml).
 - An Outlook test mailbox with custom add-in installation enabled.
-- An Outlook client supporting Mailbox 1.4 and ribbon commands. No-item-context
-  activation and mobile message read support use the nested VersionOverrides 1.1
-  definition, which requires Mailbox 1.13.
+- An Outlook client supporting Mailbox 1.4 and ribbon commands. Mobile message
+  read support uses the nested VersionOverrides 1.1 definition and Mailbox 1.5.
 - `ReadItem` permission, used to display item error notifications.
 - The sample pages and its own [icons](./assets) deployed to an HTTPS host.
   The command and dialog pages must have the same origin.
@@ -26,17 +25,14 @@ page and icon URLs before installing it.
 | Context | Manifest command surface |
 | --- | --- |
 | Reading a message | `MessageReadCommandSurface` |
-| No message selected or Reading Pane disabled (supported desktop clients, Mailbox 1.13) | `MessageReadCommandSurface` with `SupportsNoItemContext` |
 | Composing, replying to, or forwarding a message | `MessageComposeCommandSurface` |
 | Creating or editing a meeting as organizer | `AppointmentOrganizerCommandSurface` |
 | Viewing a meeting as attendee | `AppointmentAttendeeCommandSurface` |
 | Reading a message in Outlook on Android or iOS | `MobileMessageReadCommandSurface` |
 
 The four desktop/web surfaces appear in both manifest override versions so that
-Mailbox 1.4 clients retain item-context support. With Mailbox 1.13, the message-read
-button opens a small task pane that launches the dialog automatically. Outlook
-only supports `SupportsNoItemContext` with a `ShowTaskpane` action, not an
-`ExecuteFunction` action. All other surfaces continue to invoke the function command.
+Mailbox 1.4 clients retain support. Every surface uses an `ExecuteFunction` action
+to launch the dialog directly; no task pane is opened.
 Desktop/web commands use the **Dialog sample** ribbon group or Apps menu;
 mobile message-read commands appear in the message's add-in actions.
 
@@ -50,9 +46,12 @@ activation points are not ribbon buttons. The sample does not declare commands
 for mobile message compose or general mobile calendar views.
 
 [No-item-context activation](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/contextless)
-requires a supporting desktop client. Outlook on the web and new Outlook on
-Windows still require a message selection, even with Mailbox 1.13. Enabling this
-feature also automatically enables message multi-select and task pane pinning.
+is only supported for `ShowTaskpane` actions in Message Read mode, not for
+`ExecuteFunction` commands. This sample intentionally uses a direct dialog
+command, so Outlook requires an active item and may disable the button when no
+item is active. There is no supported manifest setting that enables this direct
+dialog command without an item. Outlook on the web and new Outlook on Windows
+also require a selected message even for no-item-context task panes.
 
 ## Test steps
 
@@ -70,42 +69,24 @@ feature also automatically enables message multi-select and task pane pinning.
 8. In Outlook on Android or iOS, open a message and repeat using its add-in
    actions. Verify **OK** and the client's dialog dismissal control complete
    the command.
-9. In a desktop client supporting no-item-context activation, deselect all
-   messages or disable the Reading Pane. Verify **Test displayDialog** remains
-   enabled and opens the task pane and dialog without an active item.
-10. Close the dialog with **OK**, then select **Open dialog again** in the pane.
-    Repeat using the dialog's window close button. Verify both allow reopening.
-11. With no item selected, block the dialog or simulate a dialog API failure.
-    Verify the error appears in the pane and **Open dialog again** is enabled.
-    Repeat with an active item to verify item error notifications still work.
+9. Verify each supported item context opens only the dialog, not a task pane.
+10. Block the dialog or simulate a dialog API failure. Verify an item error
+    notification is displayed and the command can be run again.
 
 After deploying this update, reinstall the updated manifest to register the new
-command action and no-item-context support. Test on each target client; declaring a surface does not
+function-command action. If Outlook still opens a task pane, remove and sideload
+the updated manifest (version 1.0.3.0), then restart Outlook to discard the old
+command registration. Test on each target client; declaring a surface does not
 override client, account, or administrator restrictions.
 
 Errors opening or running the dialog are logged in the command runtime and shown
-as an Outlook item notification when an item is available. The message-read task
-pane also displays errors, including when no item is selected. If a browser
-blocks the dialog, run the command again (or use **Open dialog again**) and allow
-it when prompted.
-
-### Automated checks
-
-With Node.js installed, run the focused command tests from the repository root:
-
-```powershell
-node --test .\displayDialogFromCommandButton\commands.test.js
-```
-
-These tests mock Office.js to cover no-item dialog launch, both close paths,
-error reporting and retry, and existing function-command error notifications.
-They do not replace the client activation tests above.
+as an Outlook item notification when an item is available. If no item is
+available when an error occurs, it is logged and the command still completes.
+If a browser blocks the dialog, run the command again and allow it when prompted.
 
 ## How it works
 
 - [commands.html](./commands.html) loads Office.js and the command script.
-- [taskpane.html](./taskpane.html) loads the same script for no-item-context
-  activation, with a retry button and an error status.
 - [commands.js](./commands.js) registers `testDisplayDialog` and calls
   `Office.context.ui.displayDialogAsync`.
 - [dialog.html](./dialog.html) displays the message and **OK** button.
@@ -113,9 +94,8 @@ They do not replace the client activation tests above.
   `Office.context.ui.messageParent` when **OK** is selected.
 
 The command runtime receives the message, closes the dialog, and calls
-`event.completed()` for function commands. Closing the dialog through its window
-close button also completes the command. In the task pane, either close path
-re-enables **Open dialog again** instead; no command event is required.
+`event.completed()`. Closing the dialog through its window close button also
+completes the command.
 
 The purple dialog-window icon belongs to this add-in. Its PNGs include the
 desktop sizes and mobile sizes at 1x, 2x, and 3x scale, all under [assets](./assets).

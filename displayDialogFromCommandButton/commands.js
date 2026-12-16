@@ -1,41 +1,19 @@
 Office.onReady(() => {
-  const openButton = document.getElementById("openDialogButton");
-  if (openButton) {
-    openButton.addEventListener("click", () => testDisplayDialog());
-    testDisplayDialog();
-  } else {
-    Office.actions.associate("testDisplayDialog", testDisplayDialog);
-  }
+  Office.actions.associate("testDisplayDialog", testDisplayDialog);
 });
 
 function testDisplayDialog(event) {
   let completed = false;
-  const openButton = document.getElementById("openDialogButton");
-  const status = document.getElementById("dialogStatus");
-
-  if (openButton) {
-    openButton.disabled = true;
-    status.textContent = "";
-  }
 
   function complete() {
     if (!completed) {
       completed = true;
-      if (openButton) {
-        openButton.disabled = false;
-      }
-      if (event) {
-        event.completed();
-      }
+      event.completed();
     }
   }
 
   function reportError(message) {
     console.error(message);
-    if (status) {
-      status.textContent = message;
-    }
-
     const item = Office.context.mailbox.item;
     if (!item) {
       complete();
